@@ -1,6 +1,38 @@
 /* ═══════════════════════════════════════════
-   THE-KERN3L - Interactive Scripts
+   THE-KERN3L - Interactive Scripts v2
+   Animaciones mejoradas
    ═══════════════════════════════════════════ */
+
+// ─── Custom Cursor ───
+const cursor = document.createElement('div');
+cursor.className = 'cursor';
+document.body.appendChild(cursor);
+
+const cursorDot = document.createElement('div');
+cursorDot.className = 'cursor-dot';
+document.body.appendChild(cursorDot);
+
+document.addEventListener('mousemove', (e) => {
+    cursor.style.left = e.clientX - 10 + 'px';
+    cursor.style.top = e.clientY - 10 + 'px';
+    cursorDot.style.left = e.clientX - 2 + 'px';
+    cursorDot.style.top = e.clientY - 2 + 'px';
+});
+
+document.addEventListener('mousedown', () => {
+    cursor.style.transform = 'scale(0.8)';
+});
+
+document.addEventListener('mouseup', () => {
+    cursor.style.transform = 'scale(1)';
+});
+
+// Hover effect on interactive elements
+const interactiveElements = document.querySelectorAll('a, button, .project-card, .about-card, .lab-card, .blog-card, .cert-card, .stack-category');
+interactiveElements.forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+});
 
 // ─── Matrix Rain ───
 const canvas = document.getElementById('matrixCanvas');
@@ -134,7 +166,7 @@ const stackObserver = new IntersectionObserver((entries) => {
 stackItems.forEach(item => stackObserver.observe(item));
 
 // ─── Scroll Animations ───
-const fadeElements = document.querySelectorAll('.about-card, .project-card, .lab-card, .blog-card, .cert-card, .timeline-item');
+const fadeElements = document.querySelectorAll('.about-card, .project-card, .lab-card, .blog-card, .cert-card, .stack-category');
 const fadeObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -147,6 +179,28 @@ const fadeObserver = new IntersectionObserver((entries) => {
 fadeElements.forEach(el => {
     el.classList.add('fade-in');
     fadeObserver.observe(el);
+});
+
+// Timeline animations
+const timelineItems = document.querySelectorAll('.timeline-item');
+const timelineObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            timelineObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.2 });
+
+timelineItems.forEach(item => timelineObserver.observe(item));
+
+// ─── Parallax Effect ───
+window.addEventListener('scroll', () => {
+    const scrolled = window.pageYOffset;
+    const parallaxElements = document.querySelectorAll('.hero-content');
+    parallaxElements.forEach(el => {
+        el.style.transform = `translateY(${scrolled * 0.3}px)`;
+    });
 });
 
 // ─── Navbar Scroll Effect ───
@@ -399,7 +453,6 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 behavior: 'smooth',
                 block: 'start'
             });
-            // Close mobile menu if open
             navLinksContainer.classList.remove('active');
         }
     });
@@ -420,6 +473,181 @@ document.addEventListener('keydown', (e) => {
         }, 3000);
     }
 });
+
+// ─── Magnetic Buttons ───
+const magneticBtns = document.querySelectorAll('.btn');
+magneticBtns.forEach(btn => {
+    btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+    });
+
+    btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+    });
+});
+
+// ─── Text Scramble Effect ───
+class TextScramble {
+    constructor(el) {
+        this.el = el;
+        this.chars = '!<>-_\\/[]{}—=+*^?#________';
+        this.update = this.update.bind(this);
+    }
+
+    setText(newText) {
+        const oldText = this.el.innerText;
+        const length = Math.max(oldText.length, newText.length);
+        const promise = new Promise((resolve) => this.resolve = resolve);
+        this.queue = [];
+        for (let i = 0; i < length; i++) {
+            const from = oldText[i] || '';
+            const to = newText[i] || '';
+            const start = Math.floor(Math.random() * 40);
+            const end = start + Math.floor(Math.random() * 40);
+            this.queue.push({ from, to, start, end });
+        }
+        cancelAnimationFrame(this.frameRequest);
+        this.frame = 0;
+        this.update();
+        return promise;
+    }
+
+    update() {
+        let output = '';
+        let complete = 0;
+        for (let i = 0, n = this.queue.length; i < n; i++) {
+            let { from, to, start, end, char } = this.queue[i];
+            if (this.frame >= end) {
+                complete++;
+                output += to;
+            } else if (this.frame >= start) {
+                if (!char || Math.random() < 0.28) {
+                    char = this.randomChar();
+                    this.queue[i].char = char;
+                }
+                output += `<span class="scramble-char">${char}</span>`;
+            } else {
+                output += from;
+            }
+        }
+        this.el.innerHTML = output;
+        if (complete === this.queue.length) {
+            this.resolve();
+        } else {
+            this.frameRequest = requestAnimationFrame(this.update);
+            this.frame++;
+        }
+    }
+
+    randomChar() {
+        return this.chars[Math.floor(Math.random() * this.chars.length)];
+    }
+}
+
+// Apply scramble effect to section titles on hover
+const sectionTitles = document.querySelectorAll('.section-title');
+sectionTitles.forEach(title => {
+    const originalText = title.textContent;
+    const fx = new TextScramble(title);
+    
+    title.addEventListener('mouseenter', () => {
+        fx.setText(originalText);
+    });
+});
+
+// ─── Particle Trail on Mouse Move ───
+const particles = [];
+const particleCount = 50;
+
+class Particle {
+    constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.size = Math.random() * 3 + 1;
+        this.speedX = Math.random() * 2 - 1;
+        this.speedY = Math.random() * 2 - 1;
+        this.life = 1;
+        this.decay = Math.random() * 0.02 + 0.01;
+    }
+
+    update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        this.life -= this.decay;
+        this.size *= 0.98;
+    }
+
+    draw(ctx) {
+        ctx.fillStyle = `rgba(0, 255, 65, ${this.life * 0.5})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+const particleCanvas = document.createElement('canvas');
+particleCanvas.style.position = 'fixed';
+particleCanvas.style.top = '0';
+particleCanvas.style.left = '0';
+particleCanvas.style.width = '100%';
+particleCanvas.style.height = '100%';
+particleCanvas.style.pointerEvents = 'none';
+particleCanvas.style.zIndex = '9998';
+document.body.appendChild(particleCanvas);
+
+const pCtx = particleCanvas.getContext('2d');
+
+function resizeParticleCanvas() {
+    particleCanvas.width = window.innerWidth;
+    particleCanvas.height = window.innerHeight;
+}
+resizeParticleCanvas();
+window.addEventListener('resize', resizeParticleCanvas);
+
+let mouseX = 0, mouseY = 0;
+document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    
+    for (let i = 0; i < 3; i++) {
+        particles.push(new Particle(mouseX, mouseY));
+    }
+});
+
+function animateParticles() {
+    pCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+    
+    for (let i = particles.length - 1; i >= 0; i--) {
+        particles[i].update();
+        particles[i].draw(pCtx);
+        
+        if (particles[i].life <= 0) {
+            particles.splice(i, 1);
+        }
+    }
+    
+    requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// ─── Glitch Effect on Hero Title ───
+const heroName = document.querySelector('.hero-name');
+if (heroName) {
+    setInterval(() => {
+        if (Math.random() > 0.95) {
+            heroName.style.textShadow = `
+                ${Math.random() * 10 - 5}px ${Math.random() * 10 - 5}px 0px rgba(255, 0, 0, 0.5),
+                ${Math.random() * 10 - 5}px ${Math.random() * 10 - 5}px 0px rgba(0, 255, 255, 0.5)
+            `;
+            setTimeout(() => {
+                heroName.style.textShadow = '0 0 40px var(--accent-glow)';
+            }, 100);
+        }
+    }, 2000);
+}
 
 // ─── Console Easter Egg ───
 console.log('%cTHE-KERN3L', 'font-size: 40px; font-weight: bold; color: #00FF41; font-family: monospace;');
