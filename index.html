@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE-KERN3L | SysAdmin & Developer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Matrix Rain Background -->
+    <canvas id="matrixCanvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="nav-prompt">$</span>
+            <span class="nav-title">THE-KERN3L</span>
+        </div>
+        <div class="nav-links">
+            <a href="#hero" class="nav-link active">~/inicio</a>
+            <a href="#about" class="nav-link">~/kernel</a>
+            <a href="#stack" class="nav-link">~/stack</a>
+            <a href="#projects" class="nav-link">~/proyectos</a>
+            <a href="#labs" class="nav-link">~/labs</a>
+            <a href="#blog" class="nav-link">~/blog</a>
+            <a href="#terminal" class="nav-link">~/terminal</a>
+            <a href="#contact" class="nav-link">~/contacto</a>
+        </div>
+        <div class="nav-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                <span class="badge-text">SYSTEM ONLINE</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="hero-bracket">[</span>
+                <span class="hero-name">THE-KERN3L</span>
+                <span class="hero-bracket">]</span>
+            </h1>
+            <div class="hero-typing">
+                <span class="typing-prompt">root@system:~$</span>
+                <span class="typing-text" id="typingText"></span>
+                <span class="typing-cursor">_</span>
+            </div>
+            <p class="hero-subtitle">
+                Arquitectura de sistemas. Desarrollo de infraestructura. 
+                Automatización. Seguridad.
+            </p>
+            <div class="hero-actions">
+                <a href="#projects" class="btn btn-primary">
+                    <span class="btn-icon">$</span>
+                    <span>cat proyectos.txt</span>
+                </a>
+                <a href="#terminal" class="btn btn-secondary">
+                    <span class="btn-icon">></span>
+                    <span>abrir_terminal</span>
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" data-count="15">0</span>
+                    <span class="stat-label">Años experiencia</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="47">0</span>
+                    <span class="stat-label">Proyectos deployados</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="127">0</span>
+                    <span class="stat-label">Repositorios</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="99">0</span>
+                    <span class="stat-label">% Uptime promedio</span>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span class="scroll-text">scroll_down</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- About / Kernel Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-prompt">$ cat /proc/kernel</span>
+                <h2 class="section-title">EL_KERNEL</h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="8" rx="2"/>
+                            <rect x="2" y="14" width="20" height="8" rx="2"/>
+                            <line x1="6" y1="6" x2="6" y2="6"/>
+                            <line x1="6" y1="18" x2="6" y2="18"/>
+                        </svg>
+                    </div>
+                    <h3>SysAdmin</h3>
+                    <p>Administración de sistemas Linux, automatización de infraestructura, 
+                    orquestación de contenedores, monitorización 24/7.</p>
+                    <div class="about-tags">
+                        <span class="tag">Linux</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">K8s</span>
+                        <span class="tag">Ansible</span>
+                    </div>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="16 18 22 12 16 6"/>
+                            <polyline points="8 6 2 12 8 18"/>
+                        </svg>
+                    </div>
+                    <h3>Developer</h3>
+                    <p>Desarrollo full-stack, APIs RESTful, aplicaciones web modernas, 
+                    integración de sistemas y automatización de workflows.</p>
+                    <div class="about-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">React</span>
+                        <span class="tag">Go</span>
+                    </div>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <line x1="12" y1="8" x2="12" y2="12"/>
+                            <line x1="12" y1="16" x2="12.01" y2="16"/>
+                        </svg>
+                    </div>
+                    <h3>Security</h3>
+                    <p>Hardering de sistemas, análisis de vulnerabilidades, 
+                    redes seguras, auditoría y cumplimiento.</p>
+                    <div class="about-tags">
+                        <span class="tag">Pentest</span>
+                        <span class="tag">SIEM</span>
+                        <span class="tag">IDS/IPS</span>
+                        <span class="tag">ZeroTrust</span>
+                    </div>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <h3>Mentor</h3>
+                    <p>Formación en ciberseguridad, arquitectura de software, 
+                    metodologías DevOps y mejores prácticas.</p>
+                    <div class="about-tags">
+                        <span class="tag">DevOps</span>
+                        <span class="tag">SRE</span>
+                        <span class="tag">Agile</span>
+                        <span class="tag">Training</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="timeline-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-prompt">$ history | grep milestone</span>
+                <h2 class="section-title">TIMELINE</h2>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2024</span>
+                        <h3>Agent Hub v2.0</h3>
+                        <p>Plataforma de orquestación de agentes AI con arquitectura 
+                        distribuida y sistema de plugins modular.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2023</span>
+                        <h3>APEX Bot</h3>
+                        <p>Bot de Telegram con integración de LLMs locales, 
+                        sistema de memoria persistente y automatización de workflows.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2022</span>
+                        <h3>Home Lab Enterprise</h3>
+                        <p>Cluster Kubernetes on-premise con CI/CD completo, 
+                        monitorización con Prometheus/Grafana y storage distribuido.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2020</span>
+                        <h3>Infraestructura como Código</h3>
+                        <p>Migración completa a Terraform + Ansible, 
+                        eliminando 100% de configuración manual.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2018</span>
+                        <h3>Primera certificación OSCP</h3>
+                        <p>Especialización en pentesting y seguridad ofensiva, 
+                        abriendo línea de auditorías de seguridad.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2015</span>
+                        <h3>Inicio del camino</h3>
+                        <p>Primeros pasos en administración de sistemas Linux, 
+                        automatización con bash y Python.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stack Section -->
+    <section id="stack" class="stack">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-prompt">$ neofetch</span>
+                <h2 class="section-title">STACK</h2>
+            </div>
+            <div class="stack-grid">
+                <div class="stack-category">
+                    <h3>Sistemas</h3>
+                    <div class="stack-items">
+                        <div class="stack-item" data-level="95">
+                            <span class="stack-name">Linux</span>
+                            <div class="stack-bar"><div class="stack-fill"></div></div>
+                            <span class="stack-percent">95%</span>
+                        </div>
+                        <div class="stack-item" data-level="90">
+                            <span class="stack-name">Redes</span>
+                            <div class="stack-bar"><div class="stack-fill"></div></div>
+                            <span class="stack-percent">90%</span>
+                        </div>
+                        <div class="stack-item" data-level="92">
+                            <span class="stack-name">Automatización</span>
+                            <div class="stack-bar"><div class="stack-fill"></div></div>
+                            <span class="stack-percent">92%</span>
+                        </div>
+                        <div class="stack-item" data-level="88">
+                            <span class="stack-name">Cloud</span>
+                            <div class="stack-bar"><div class="stack-fill"></div></div>
+                            <span class="stack-percent">88%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stack-category">
+                    <h3>Desarrollo</h3>
+                    <div class="stack-items">
+                        <div class="stack-item" data-level="90">
+                            <span class="stack-name">Python</span>
+                            <div class="stack-bar"><div class="stack-fill"></div></div>
+                            <span class="stack-percent">90%</span>
+                        </div>
+                        <div class="stack-item" data-level="85">
+                            <span class="stack-name">JavaScript/Node</span>
+                            <div class="stack-bar"><div class="stack-fill"></div></div>
+                            <span class="stack-percent">85%</span>
+                        </div>
+                        <div class="stack-item" data-level="80">
+                            <span class="stack-name">Go</span>
+                            <div class="stack-bar"><div class="stack-fill"></div></div>
+                            <span class="stack-percent">80%</span>
+                        </div>
+                        <div class="stack-item" data-level="82">
+                            <span class="stack-name">React/Vue</span>
+                            <div class="stack-bar"><div class="stack-fill"></div></div>
+                            <span class="stack-percent">82%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stack-category">
+                    <h3>DevOps</h3>
+                    <div class="stack-items">
+                        <div class="stack-item" data-level="93">
+                            <span class="stack-name">Docker</span>
+                            <div class="stack-bar"><div class="stack-fill"></div></div>
+                            <span class="stack-percent">93%</span>
+                        </div>
+                        <div class="stack-item" data-level="87">
+                            <span class="stack-name">Kubernetes</span>
+                            <div class="stack-bar"><div class="stack-fill"></div></div>
+                            <span class="stack-percent">87%</span>
+                        </div>
+                        <div class="stack-item" data-level="90">
+                            <span class="stack-name">CI/CD</span>
+                            <div class="stack-bar"><div class="stack-fill"></div></div>
+                            <span class="stack-percent">90%</span>
+                        </div>
+                        <div class="stack-item" data-level="85">
+                            <span class="stack-name">IaC</span>
+                            <div class="stack-bar"><div class="stack-fill"></div></div>
+                            <span class="stack-percent">85%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stack-category">
+                    <h3>Seguridad</h3>
+                    <div class="stack-items">
+                        <div class="stack-item" data-level="88">
+                            <span class="stack-name">Pentesting</span>
+                            <div class="stack-bar"><div class="stack-fill"></div></div>
+                            <span class="stack-percent">88%</span>
+                        </div>
+                        <div class="stack-item" data-level="85">
+                            <span class="stack-name">SIEM</span>
+                            <div class="stack-bar"><div class="stack-fill"></div></div>
+                            <span class="stack-percent">85%</span>
+                        </div>
+                        <div class="stack-item" data-level="80">
+                            <span class="stack-name">Forense</span>
+                            <div class="stack-bar"><div class="stack-fill"></div></div>
+                            <span class="stack-percent">80%</span>
+                        </div>
+                        <div class="stack-item" data-level="90">
+                            <span class="stack-name">Hardening</span>
+                            <div class="stack-bar"><div class="stack-fill"></div></div>
+                            <span class="stack-percent">90%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-prompt">$ ls -la ~/proyectos/</span>
+                <h2 class="section-title">PROYECTOS</h2>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card featured">
+                    <div class="project-header">
+                        <span class="project-status active">● ACTIVE</span>
+                        <div class="project-links">
+                            <a href="#" class="project-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="project-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                    <polyline points="15 3 21 3 21 9"/>
+                                    <line x1="10" y1="14" x2="21" y2="3"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <h3>Agent Hub v2.0</h3>
+                    <p>Plataforma de orquestación de agentes AI con arquitectura distribuida. 
+                    Sistema de plugins, memoria persistente, y gateway multi-proveedor.</p>
+                    <div class="project-tech">
+                        <span>Python</span>
+                        <span>FastAPI</span>
+                        <span>Redis</span>
+                        <span>Docker</span>
+                    </div>
+                    <div class="project-stats">
+                        <span>⭐ 127</span>
+                        <span>🍴 23</span>
+                        <span>📦 v2.1.0</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-header">
+                        <span class="project-status active">● ACTIVE</span>
+                        <div class="project-links">
+                            <a href="#" class="project-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <h3>APEX Bot</h3>
+                    <p>Bot de Telegram con integración de LLMs locales. Sistema de memoria 
+                    persistente, skills dinámicas y automatización de workflows.</p>
+                    <div class="project-tech">
+                        <span>Node.js</span>
+                        <span>Telegraf</span>
+                        <span>SQLite</span>
+                        <span>Ollama</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-header">
+                        <span class="project-status maintained">● MAINTAINED</span>
+                        <div class="project-links">
+                            <a href="#" class="project-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <h3>Home Lab</h3>
+                    <p>Infraestructura on-premise completa: Kubernetes, CI/CD, 
+                    monitorización, storage distribuido y red segmentada.</p>
+                    <div class="project-tech">
+                        <span>K3s</span>
+                        <span>Proxmox</span>
+                        <span>TrueNAS</span>
+                        <span>pfSense</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-header">
+                        <span class="project-status active">● ACTIVE</span>
+                        <div class="project-links">
+                            <a href="#" class="project-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <h3>Security Toolkit</h3>
+                    <p>Colección de herramientas para auditoría de seguridad: 
+                    scanners, exploits educativos, y frameworks de testing.</p>
+                    <div class="project-tech">
+                        <span>Python</span>
+                        <span>Go</span>
+                        <span>Bash</span>
+                        <span>Docker</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-header">
+                        <span class="project-status archived">● ARCHIVED</span>
+                        <div class="project-links">
+                            <a href="#" class="project-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <h3>IoT Gateway</h3>
+                    <p>Gateway para dispositivos IoT con protocolo MQTT, 
+                    procesamiento de edge y visualización en tiempo real.</p>
+                    <div class="project-tech">
+                        <span>ESP32</span>
+                        <span>MQTT</span>
+                        <span>InfluxDB</span>
+                        <span>Grafana</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-header">
+                        <span class="project-status concept">● CONCEPT</span>
+                        <div class="project-links">
+                            <a href="#" class="project-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <h3>Kernel Monitor</h3>
+                    <p>Sistema de monitorización de kernel Linux en tiempo real 
+                    con eBPF y visualización de métricas de bajo nivel.</p>
+                    <div class="project-tech">
+                        <span>C</span>
+                        <span>eBPF</span>
+                        <span>Rust</span>
+                        <span>Prometheus</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Labs Section -->
+    <section id="labs" class="labs">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-prompt">$ ls ~/labs/</span>
+                <h2 class="section-title">LABS</h2>
+            </div>
+            <div class="labs-grid">
+                <div class="lab-card">
+                    <div class="lab-icon">🔬</div>
+                    <h3>Malware Analysis</h3>
+                    <p>Laboratorio de análisis de malware en entornos aislados. 
+                    Reverse engineering, análisis dinámico y estático.</p>
+                    <div class="lab-status">
+                        <span class="status-dot online"></span>
+                        <span>Online</span>
+                    </div>
+                </div>
+                <div class="lab-card">
+                    <div class="lab-icon">🌐</div>
+                    <h3>Network Security</h3>
+                    <p>Lab de seguridad de redes: pentesting interno, 
+                    análisis de tráfico, y hardening de infraestructura.</p>
+                    <div class="lab-status">
+                        <span class="status-dot online"></span>
+                        <span>Online</span>
+                    </div>
+                </div>
+                <div class="lab-card">
+                    <div class="lab-icon">🤖</div>
+                    <h3>AI/ML Pipeline</h3>
+                    <p>Experimentación con modelos locales, fine-tuning, 
+                    y despliegue de LLMs en edge.</p>
+                    <div class="lab-status">
+                        <span class="status-dot online"></span>
+                        <span>Online</span>
+                    </div>
+                </div>
+                <div class="lab-card">
+                    <div class="lab-icon">📡</div>
+                    <h3>RF & Wireless</h3>
+                    <p>Investigación en radiofrecuencia, SDR, 
+                    protocolos inalámbricos y seguridad IoT.</p>
+                    <div class="lab-status">
+                        <span class="status-dot offline"></span>
+                        <span>Offline</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="blog">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-prompt">$ cat ~/blog/latest.md</span>
+                <h2 class="section-title">BLOG</h2>
+            </div>
+            <div class="blog-grid">
+                <article class="blog-card featured">
+                    <div class="blog-meta">
+                        <span class="blog-date">2024-01-15</span>
+                        <span class="blog-tag">Seguridad</span>
+                    </div>
+                    <h3>Hardening Ubuntu: Guía Definitiva 2024</h3>
+                    <p>Guía completa de hardening para Ubuntu/De desktop y servidor. 
+                    Desde CIS benchmarks hasta configuraciones avanzadas de AppArmor y SELinux.</p>
+                    <div class="blog-footer">
+                        <span class="blog-readtime">15 min lectura</span>
+                        <a href="#" class="blog-link">Leer más →</a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <div class="blog-meta">
+                        <span class="blog-date">2024-01-08</span>
+                        <span class="blog-tag">DevOps</span>
+                    </div>
+                    <h3>Kubernetes: Patrones Avanzados de Despliegue</h3>
+                    <p>Canary deployments, blue-green, feature flags y rollback automático 
+                    con ArgoCD y Flagger.</p>
+                    <div class="blog-footer">
+                        <span class="blog-readtime">12 min lectura</span>
+                        <a href="#" class="blog-link">Leer más →</a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <div class="blog-meta">
+                        <span class="blog-date">2023-12-20</span>
+                        <span class="blog-tag">IA</span>
+                    </div>
+                    <h3>LLMs Locales: De 0 a Producción</h3>
+                    <p>Cómo desplegar modelos de lenguaje localmente con Ollama, 
+                    optimización con llama.cpp y cuantización.</p>
+                    <div class="blog-footer">
+                        <span class="blog-readtime">10 min lectura</span>
+                        <a href="#" class="blog-link">Leer más →</a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <div class="blog-meta">
+                        <span class="blog-date">2023-12-10</span>
+                        <span class="blog-tag">Redes</span>
+                    </div>
+                    <h3>Zero Trust: Implementación Práctica</h3>
+                    <p>Arquitectura Zero Trust para infraestructura híbrida. 
+                    WireGuard, Tailscale y políticas de acceso.</p>
+                    <div class="blog-footer">
+                        <span class="blog-readtime">8 min lectura</span>
+                        <a href="#" class="blog-link">Leer más →</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certs" class="certs">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-prompt">$ ls ~/certs/</span>
+                <h2 class="section-title">CERTIFICACIONES</h2>
+            </div>
+            <div class="certs-grid">
+                <div class="cert-card">
+                    <div class="cert-badge">🏆</div>
+                    <h3>OSCP</h3>
+                    <p>Offensive Security Certified Professional</p>
+                    <span class="cert-year">2018</span>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-badge">🏆</div>
+                    <h3>CKA</h3>
+                    <p>Certified Kubernetes Administrator</p>
+                    <span class="cert-year">2020</span>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-badge">🏆</div>
+                    <h3>AWS SAA</h3>
+                    <p>AWS Solutions Architect Associate</p>
+                    <span class="cert-year">2021</span>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-badge">🏆</div>
+                    <h3>LPIC-3</h3>
+                    <p>Linux Professional Institute Certification</p>
+                    <span class="cert-year">2019</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Terminal Section -->
+    <section id="terminal" class="terminal-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-prompt">$ /bin/bash</span>
+                <h2 class="section-title">TERMINAL</h2>
+            </div>
+            <div class="terminal-window">
+                <div class="terminal-header">
+                    <div class="terminal-buttons">
+                        <span class="terminal-btn close"></span>
+                        <span class="terminal-btn minimize"></span>
+                        <span class="terminal-btn maximize"></span>
+                    </div>
+                    <span class="terminal-title">root@the-kern3l:~</span>
+                </div>
+                <div class="terminal-body" id="terminalBody">
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">root@the-kern3l:~$</span>
+                        <span class="terminal-command">welcome</span>
+                    </div>
+                    <div class="terminal-output">
+                        <p>╔══════════════════════════════════════════════╗</p>
+                        <p>║  THE-KERN3L SYSTEM v2.0.1                    ║</p>
+                        <p>║  Bienvenido al sistema interactivo           ║</p>
+                        <p>╚══════════════════════════════════════════════╝</p>
+                        <p></p>
+                        <p>Comandos disponibles:</p>
+                        <p>  help      - Mostrar esta ayuda</p>
+                        <p>  whoami    - Información del sistema</p>
+                        <p>  uptime    - Tiempo de actividad</p>
+                        <p>  stack     - Ver stack tecnológico</p>
+                        <p>  projects  - Listar proyectos</p>
+                        <p>  labs      - Estado de laboratorios</p>
+                        <p>  contact   - Información de contacto</p>
+                        <p>  clear     - Limpiar terminal</p>
+                        <p>  exit      - Cerrar sesión</p>
+                    </div>
+                </div>
+                <div class="terminal-input-line">
+                    <span class="terminal-prompt">root@the-kern3l:~$</span>
+                    <input type="text" class="terminal-input" id="terminalInput" placeholder="Escribe un comando..." autocomplete="off" spellcheck="false">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-prompt">$ echo $CONTACT</span>
+                <h2 class="section-title">CONTACTO</h2>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-label">Email</span>
+                        <a href="mailto:root@the-kern3l.dev" class="contact-value">root@the-kern3l.dev</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">GitHub</span>
+                        <a href="https://github.com/the-kern3l" class="contact-value">github.com/the-kern3l</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">LinkedIn</span>
+                        <a href="#" class="contact-value">linkedin.com/in/the-kern3l</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">Telegram</span>
+                        <a href="#" class="contact-value">@the_kern3l</a>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Nombre</label>
+                            <input type="text" id="name" name="name" placeholder="user@system" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="user@domain.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Asunto</label>
+                            <select id="subject" name="subject">
+                                <option value="general">Consulta general</option>
+                                <option value="project">Propuesta de proyecto</option>
+                                <option value="security">Auditoría de seguridad</option>
+                                <option value="mentoring">Mentoría</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mensaje</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Escribe tu mensaje..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <span class="btn-icon">$</span>
+                            <span>Enviar mensaje</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="footer-prompt">$</span>
+                    <span class="footer-title">THE-KERN3L</span>
+                    <p class="footer-tagline">Arquitectura de sistemas. Desarrollo. Seguridad.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navegación</h4>
+                    <a href="#about">Kernel</a>
+                    <a href="#stack">Stack</a>
+                    <a href="#projects">Proyectos</a>
+                    <a href="#blog">Blog</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Recursos</h4>
+                    <a href="#">GitHub</a>
+                    <a href="#">Documentación</a>
+                    <a href="#">Status</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <a href="#">Privacidad</a>
+                    <a href="#">Términos</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copy">
+                    <span class="footer-cursor">_</span> 
+                    THE-KERN3L © 2024 — Todos los derechos reservados
+                </p>
+                <div class="footer-status">
+                    <span class="status-dot online"></span>
+                    <span>System Online</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
